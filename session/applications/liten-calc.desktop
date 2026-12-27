@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Calculator
+GenericName=Calculator
+Exec=liten-calc
+Icon=liten-calc
+Terminal=false
+# Other desktops have programs of their own for this.
+OnlyShowIn=Liten;

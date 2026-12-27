@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Share your screen
+Exec=liten-share
+Icon=liten-share
+Terminal=false
+# The desktop portal starts it when a program asks for the screen.
+NoDisplay=true

@@ -1,0 +1,9 @@
+[package]
+name = "liten-calc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+liten-win = { path = "../liten-win" }
+liten-draw = { path = "../liten-draw" }

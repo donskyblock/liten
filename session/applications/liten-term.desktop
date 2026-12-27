@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal
+GenericName=Terminal
+Exec=liten-term
+Icon=liten-terminal
+Terminal=false
+# Other desktops have programs of their own for this.
+OnlyShowIn=Liten;

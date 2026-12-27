@@ -1,0 +1,25 @@
+[Default Applications]
+inode/directory=liten-files.desktop
+text/plain=liten-edit.desktop
+text/markdown=liten-edit.desktop
+text/x-csrc=liten-edit.desktop
+text/x-chdr=liten-edit.desktop
+text/x-python=liten-edit.desktop
+text/x-shellscript=liten-edit.desktop
+text/css=liten-edit.desktop
+text/csv=liten-edit.desktop
+text/x-log=liten-edit.desktop
+application/json=liten-edit.desktop
+application/xml=liten-edit.desktop
+application/toml=liten-edit.desktop
+application/x-yaml=liten-edit.desktop
+application/javascript=liten-edit.desktop
+application/x-shellscript=liten-edit.desktop
+image/png=liten-view.desktop
+image/jpeg=liten-view.desktop
+image/gif=liten-view.desktop
+image/webp=liten-view.desktop
+image/bmp=liten-view.desktop
+image/x-icon=liten-view.desktop
+image/tiff=liten-view.desktop
+image/svg+xml=liten-view.desktop

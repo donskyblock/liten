@@ -1,0 +1,13 @@
+[package]
+name = "liten-share"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+liten-draw = { path = "../liten-draw" }
+liten-win = { path = "../liten-win" }
+rustix = { version = "1", features = ["fs"] }
+tiny-skia = "0.11"
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }

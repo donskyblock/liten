@@ -1,0 +1,15 @@
+[package]
+name = "liten-lock"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+libc = "0.2"
+liten-draw = { path = "../liten-draw" }
+liten-win = { path = "../liten-win" }
+serde_json = "1"
+smithay-client-toolkit = { version = "0.19", default-features = false, features = ["calloop", "xkbcommon"] }
+tiny-skia = "0.11"
+wayland-client = "0.31"

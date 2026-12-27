@@ -1,0 +1,10 @@
+[package]
+name = "liten-edit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+liten-win = { path = "../liten-win" }
+liten-draw = { path = "../liten-draw" }
+unicode-width = "0.2"

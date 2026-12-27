@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+GenericName=Preferences
+Exec=liten-settings
+Icon=liten-settings
+Terminal=false
+# Other desktops have programs of their own for this.
+OnlyShowIn=Liten;

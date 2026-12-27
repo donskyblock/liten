@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Files
+GenericName=File manager
+Exec=liten-files %f
+Icon=liten-files
+Terminal=false
+MimeType=inode/directory;
+# Other desktops have programs of their own for this.
+OnlyShowIn=Liten;

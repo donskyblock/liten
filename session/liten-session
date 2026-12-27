@@ -1,0 +1,35 @@
+#!/bin/sh
+# Starts Liten as a login session. The log is ~/.local/state/liten/session.log, with the one
+# from the time before next to it.
+export XDG_CURRENT_DESKTOP=Liten XDG_SESSION_TYPE=wayland XDG_SESSION_DESKTOP=liten DESKTOP_SESSION=liten
+export MOZ_ENABLE_WAYLAND=1 ELECTRON_OZONE_PLATFORM_HINT=auto QT_QPA_PLATFORM="wayland;xcb"
+# Has Qt programs follow the theme and use the same file chooser as everyone else.
+export QT_QPA_PLATFORMTHEME="${QT_QPA_PLATFORMTHEME:-xdgdesktopportal}"
+# Programs that ask for it, such as OBS, may show the display you picked again next time.
+export XDPW_PERSIST_MODE="${XDPW_PERSIST_MODE:-permanent}"
+
+# Stops the portal and the like, which would otherwise hold on to a screen that is gone. They keep
+# graphical-session.target up, so that one has to go too, unless it belongs to another desktop.
+clean_up() {
+    if systemctl --user is-active liten-session.target; then
+        systemctl --user stop liten-session.target graphical-session.target
+    fi
+    systemctl --user unset-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE \
+        XDG_SESSION_DESKTOP DESKTOP_SESSION MOZ_ENABLE_WAYLAND ELECTRON_OZONE_PLATFORM_HINT QT_QPA_PLATFORM \
+        QT_QPA_PLATFORMTHEME XDPW_PERSIST_MODE
+} >/dev/null 2>&1
+
+state="${XDG_STATE_HOME:-$HOME/.local/state}/liten"
+mkdir -p "$state"
+log="$state/session.log"
+[ -f "$log" ] && mv -f "$log" "$log.old"
+# In case the last session crashed.
+clean_up
+if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
+    dbus-run-session liten-comp --tty >"$log" 2>&1
+else
+    liten-comp --tty >"$log" 2>&1
+fi
+status=$?
+clean_up
+exit $status

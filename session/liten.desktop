@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Liten
+Comment=A small Wayland desktop
+Exec=liten-session
+Type=Application
+DesktopNames=Liten

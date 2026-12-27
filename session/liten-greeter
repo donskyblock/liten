@@ -1,0 +1,29 @@
+#!/bin/sh
+# Runs Liten's login screen. greetd starts this, see session/greeter/config.toml. The log is
+# /var/lib/greetd/.local/state/liten/greeter.log, with the one from the time before next to it.
+export XDG_CURRENT_DESKTOP=Liten XDG_SESSION_TYPE=wayland
+
+log=/dev/null
+state="${XDG_STATE_HOME:-$HOME/.local/state}/liten"
+if mkdir -p "$state" 2>/dev/null && [ -w "$state" ]; then
+    log="$state/greeter.log"
+    [ -f "$log" ] && mv -f "$log" "$log.old"
+fi
+
+# Told to leave: the login screen goes first, and nothing takes its place.
+leave() {
+    kill "$comp" 2>/dev/null
+    wait "$comp"
+    exit 0
+}
+liten-comp --tty --greeter >"$log" 2>&1 &
+comp=$!
+trap leave TERM INT HUP
+wait "$comp" && exit 0
+trap - TERM INT HUP
+
+# Nobody should be locked out of their computer because of a graphics driver.
+echo "The login screen could not start, so this is a plain one. The reason is in $log."
+echo "Once logged in, liten-session starts the desktop."
+echo
+exec agreety --cmd '$SHELL -l'

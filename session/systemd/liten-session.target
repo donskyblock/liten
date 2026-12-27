@@ -1,0 +1,11 @@
+# Started by Liten once the screen is up, and stopped when you log out.
+[Unit]
+Description=Liten desktop session
+Documentation=man:systemd.special(7)
+# Without this the desktop portal refuses to start, and with it screen sharing, dark mode in
+# other programs and file choosers for sandboxed ones.
+BindsTo=graphical-session.target
+Wants=graphical-session-pre.target
+After=graphical-session-pre.target
+# Keeps passwords. The login screen unlocks it, but only if it is there within two minutes.
+Wants=oo7-daemon.service

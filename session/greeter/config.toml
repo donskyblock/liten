@@ -1,0 +1,8 @@
+# Written by Liten's install.sh --greeter. What was here before is in config.toml.before-liten,
+# and install.sh --no-greeter puts it back.
+[terminal]
+vt = 1
+
+[default_session]
+command = "@bin@/liten-greeter"
+user = "greetd"

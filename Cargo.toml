@@ -1,0 +1,15 @@
+[workspace]
+members = ["crates/liten-draw", "crates/liten-comp", "crates/liten-shell", "crates/liten-win", "crates/liten-term", "crates/liten-files", "crates/liten-settings", "crates/liten-edit", "crates/liten-view", "crates/liten-calc", "crates/liten-lock", "crates/liten-share"]
+resolver = "2"
+
+# The first release will be 1.0.0. Until then these are its betas.
+[workspace.package]
+version = "1.0.0-beta.1"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "unwind"

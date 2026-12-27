@@ -1,0 +1,16 @@
+[package]
+name = "liten-shell"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+tiny-skia = "0.11"
+smithay-client-toolkit = { version = "0.19", default-features = false, features = ["calloop", "xkbcommon"] }
+wayland-client = "0.31"
+resvg = { version = "0.45", default-features = false }
+liten-draw = { path = "../liten-draw" }
+liten-win = { path = "../liten-win" }
+rustix = { version = "1", features = ["fs", "process"] }
+zbus = "5"

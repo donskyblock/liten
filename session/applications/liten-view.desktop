@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Image Viewer
+GenericName=Pictures
+Exec=liten-view %F
+Icon=liten-viewer
+Terminal=false
+MimeType=image/png;image/jpeg;image/gif;image/webp;image/bmp;image/x-icon;image/tiff;image/svg+xml;
+# Other desktops have programs of their own for this.
+OnlyShowIn=Liten;
